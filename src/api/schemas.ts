@@ -343,7 +343,7 @@ export type TaskMetricsInput = z.infer<typeof TaskMetricsSchema>;
 export const AgentRegisterSchema = z.object({
   agentId: AgentIdField,
   capabilities: z.array(z.string()).min(1).max(20),
-  metadata: z.record(z.unknown()).optional()
+  metadata: z.record(z.string(), z.unknown()).optional()
 });
 export type AgentRegisterInput = z.infer<typeof AgentRegisterSchema>;
 
@@ -472,13 +472,13 @@ export type TaskFromTemplateOverrides = z.infer<typeof TaskFromTemplateOverrides
 
 export const TaskFromTemplateSchema = z.object({
   template: z.string().min(1),
-  variables: z.record(z.string()),
+  variables: z.record(z.string(), z.string()),
   overrides: TaskFromTemplateOverridesSchema.optional()
 });
 export type TaskFromTemplateInput = z.infer<typeof TaskFromTemplateSchema>;
 
 export const TaskFromTemplateRestSchema = z.object({
-  variables: z.record(z.string()),
+  variables: z.record(z.string(), z.string()),
   overrides: TaskFromTemplateOverridesSchema.optional()
 });
 export type TaskFromTemplateRestInput = z.infer<typeof TaskFromTemplateRestSchema>;
@@ -513,7 +513,7 @@ export const WebhookRegisterSchema = z.object({
   name: z.string().min(1).max(100),
   url: SafeWebhookUrlSchema,
   events: z.array(WebhookEventTypeEnum).min(1),
-  headers: z.record(z.string()).optional(),
+  headers: z.record(z.string(), z.string()).optional(),
   secret: z.string().optional()
 });
 export type WebhookRegisterInput = z.infer<typeof WebhookRegisterSchema>;
@@ -522,7 +522,7 @@ export const WebhookUpdateSchema = z.object({
   webhookId: z.string().min(4),
   url: SafeWebhookUrlSchema.optional(),
   events: z.array(WebhookEventTypeEnum).optional(),
-  headers: z.record(z.string()).optional(),
+  headers: z.record(z.string(), z.string()).optional(),
   enabled: z.boolean().optional()
 });
 export type WebhookUpdateInput = z.infer<typeof WebhookUpdateSchema>;
@@ -530,7 +530,7 @@ export type WebhookUpdateInput = z.infer<typeof WebhookUpdateSchema>;
 export const WebhookUpdateRestSchema = z.object({
   url: SafeWebhookUrlSchema.optional(),
   events: z.array(WebhookEventTypeEnum).optional(),
-  headers: z.record(z.string()).optional(),
+  headers: z.record(z.string(), z.string()).optional(),
   enabled: z.boolean().optional()
 });
 export type WebhookUpdateRestInput = z.infer<typeof WebhookUpdateRestSchema>;
